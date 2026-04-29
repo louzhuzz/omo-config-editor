@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OhMyOpenAgent 配置编辑器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="logo">◉</span>
+        <div>
+          <h1>OhMyOpenAgent</h1>
+          <span class="subtitle">配置编辑器</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-badge" class="status-badge">已就绪</span>
+        <button id="btn-save" class="btn btn-primary" onclick="saveConfig()">
+          <span class="icon">💾</span> 保存配置
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧导航 -->
+      <nav class="sidebar">
+        <div class="nav-section">
+          <span class="nav-section-title">智能体配置</span>
+          <a class="nav-item active" data-tab="agents" onclick="switchTab('agents')">
+            <span class="nav-icon">🤖</span> Agents
+          </a>
+          <a class="nav-item" data-tab="categories" onclick="switchTab('categories')">
+            <span class="nav-icon">📂</span> Categories
+          </a>
+        </div>
+        <div class="nav-section">
+          <span class="nav-section-title">系统配置</span>
+          <a class="nav-item" data-tab="opencode" onclick="switchTab('opencode')">
+            <span class="nav-icon">⚙️</span> OpenCode
+          </a>
+          <a class="nav-item" data-tab="raw" onclick="switchTab('raw')">
+            <span class="nav-icon">📝</span> 原始 JSON
+          </a>
+        </div>
+        <div class="nav-section">
+          <span class="nav-section-title">资源</span>
+          <a class="nav-item" data-tab="models" onclick="switchTab('models')">
+            <span class="nav-icon">🔌</span> 可用模型
+          </a>
+          <a class="nav-item" data-tab="about" onclick="switchTab('about')">
+            <span class="nav-icon">ℹ️</span> 关于
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="file-path" title="配置文件路径">
+            <span class="icon">📁</span>
+            <span id="config-path">~/.config/opencode/</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 主内容区 -->
+      <main class="content" id="main-content">
+        <!-- 由 JS 动态渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
